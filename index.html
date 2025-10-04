@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW - Al1 PAGE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Main Background Image */
+        .main-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -2;
+        }
+
+        .main-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .main-background::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo img {
+            height: 120px;
+            width: auto;
+            filter: drop-shadow(0 0 10px rgba(0, 122, 204, 0.5));
+            transition: all 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 20px rgba(0, 122, 204, 0.8));
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            background: rgba(0, 122, 204, 0.2);
+            box-shadow: 0 0 15px rgba(0, 122, 204, 0.3);
+        }
+
+        /* Section Styling */
+        .section {
+            min-height: auto;
+            padding: 50px 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Home Section */
+        #home {
+            display: block;
+            text-align: center;
+            position: relative;
+            padding-top: 110px;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, #ffffff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgb(255, 255, 255);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        /* BMW Image Container with Animation */
+        .bmw-hero-image {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            margin: 2rem auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .bmw-hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateX(-100px);
+            animation: heroSlideIn 2s ease-out forwards;
+        }
+
+        @keyframes heroSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .bmw-hero-image.exit-animation img {
+            animation: heroSlideOut 1.5s ease-in forwards;
+        }
+
+        @keyframes heroSlideOut {
+            0% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+        }
+
+        .bmw-hero-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* About Section */
+        #about {
+            background: rgba(255, 255, 255, 0);
+            color: #ffffff00;
+        }
+
+        #about h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #00eaffdf;
+        }
+
+        #about p {
+            color: #ffffff;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 122, 204, 0.2);
+        }
+
+        .about-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .about-card img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 122, 204, 0.4);
+        }
+
+        .about-card h3 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+        }
+
+        /* Brands Section */
+        #brands {
+            background: radial-gradient(circle at center, #ffffff00 0%, #ffffff00 100%);
+        }
+
+        .brands-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .brands-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: scale(0) rotate(180deg);
+            animation: brandsLogoEntrance 2s ease-out forwards;
+        }
+
+        .brands-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 20px rgba(0, 122, 204, 0.8));
+        }
+
+        @keyframes brandsLogoEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(180deg);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(1.2) rotate(-10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes brandsLogoExit {
+            0% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.3) rotate(-270deg) translateY(-100px);
+            }
+        }
+
+        .brands-logo.exit-animation {
+            animation: brandsLogoExit 1.5s ease-in forwards;
+        }
+
+        .brands-logo:hover {
+            transform: scale(1.1) rotate(5deg);
+            transition: all 0.3s ease;
+        }
+
+        .brands-content {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .model-card {
+            background: rgba(0, 122, 204, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 122, 204, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .model-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 122, 204, 0.3);
+        }
+
+        .model-card h3 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Video Section */
+        #video {
+            text-align: center;
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 0 !important;
+        }
+
+        #video h2 {
+            color: #ffffff;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            padding-top: 3rem;
+        }
+
+        /* BMW Video Section */
+        .bmw-video-section {
+            width: 100%;
+            padding: 0;
+            background: transparent;
+            text-align: center;
+        }
+
+        .bmw-video-section h3 {
+            color: #00d4ff;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .bmw-video-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 122, 204, 0.5);
+        }
+
+        .bmw-video-container video {
+            width: 100%;
+            height: auto;
+            min-height: 400px;
+            max-height: 600px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .video-link {
+            display: inline-block;
+            margin: 2rem 0 3rem 0;
+            padding: 1rem 3rem;
+            background: linear-gradient(45deg, #007acc, #00d4ff);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 122, 204, 0.3);
+        }
+
+        .video-link:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 122, 204, 0.6);
+        }
+
+        /* Contact Section */
+        #contact {
+            background: #ffffff00;
+            color: #333333;
+            padding: 80px 2rem 50px !important;
+        }
+
+        #contact h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #ffffff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, rgba(0, 122, 204, 0.1), rgba(0, 212, 255, 0.05));
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .contact-card:hover::before {
+            left: 100%;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 255, 255, 0.3);
+            border-color: rgb(145, 206, 255);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-icon img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            opacity: 0;
+            transform: translateY(-100px);
+            animation: iconDropDown 1s ease-out forwards;
+        }
+
+        @keyframes iconDropDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            60% {
+                opacity: 1;
+                transform: translateY(10px);
+            }
+            80% {
+                transform: translateY(-5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Delay animation for each contact card */
+        .contact-card:nth-child(1) .contact-icon img {
+            animation-delay: 0.2s;
+        }
+
+        .contact-card:nth-child(2) .contact-icon img {
+            animation-delay: 0.4s;
+        }
+
+        .contact-card:nth-child(3) .contact-icon img {
+            animation-delay: 0.6s;
+        }
+
+        .contact-card h3 {
+            color: #4cb4ff;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: #ffffff;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-link {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(45deg, #007acc, #00d4ff);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 122, 204, 0.2);
+        }
+
+        .contact-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 122, 204, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .bmw-hero-image {
+                height: 250px;
+            }
+            
+            .section {
+                padding: 80px 1rem 30px;
+            }
+
+            .bmw-video-container video {
+                min-height: 250px;
+                max-height: 400px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .contact-icon {
+                width: 70px;
+                height: 70px;
+            }
+
+            .contact-icon img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* Glowing Effects */
+        .glow {
+            box-shadow: 0 0 20px rgba(0, 122, 204, 0.5);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Background Image for entire website -->
+    <div class="main-background">
+        <!-- Replace src with your main BMW background image -->
+        <img src="images/pexels-saimon-3581833.jpg" alt="BMW Main Background" />
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <!-- BMW Logo in Navigation - Replace src with your BMW logo -->
+                <img src="images/logo-removebg-preview.png" alt="BMW Logo" />
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#brands" class="nav-link">Brands</a></li>
+                <li><a href="#video" class="nav-link">Video</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>BMW-L1 Page</h1>
+                <p>Experience the pinnacle of automotive excellence with BMW</p>
+                
+                <!-- BMW Hero Image with Animation - Replace src with your BMW image -->
+                <div class="bmw-hero-image" id="heroImage">
+                    <img src="images/pexels-bradley-de-melo-742237632-27353884.jpg" alt="BMW Hero Car" />
+                </div>
+                
+                <p class="text-glow">Sheer Driving Pleasure</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About BMW</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 3rem;">
+                BMW has been crafting the ultimate driving machines for over a century, combining innovative technology with timeless design.
+            </p>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <!-- Replace src with your BMW image - Color 1 -->
+                    <img src="images/2023 BMW 3 SERIES - INEAX MOTORS.jpg" alt="BMW Color 1" />
+                    <h3>Performance</h3>
+                    <p>Engineered for those who demand excellence in every drive.</p>
+                </div>
+                
+                <div class="about-card">
+                    <!-- Replace src with your BMW image - Color 2 -->
+                    <img src="images/Manhart MH3 400d.jpg" alt="BMW Color 2" />
+                    <h3>Innovation</h3>
+                    <p>Leading automotive technology that shapes the future.</p>
+                </div>
+                
+                <div class="about-card">
+                    <!-- Replace src with your BMW image - Color 3 -->
+                    <img src="images/download (3).jpg" alt="BMW Color 3" />
+                    <h3>Luxury</h3>
+                    <p>Premium materials and craftsmanship in every detail.</p>
+                </div>
+                
+                <div class="about-card">
+                    <!-- Replace src with your BMW image - Color 4 -->
+                    <img src="images/download (4).jpg" alt="BMW Color 4" />
+                    <h3>Heritage</h3>
+                    <p>A legacy of automotive excellence since 1916.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section id="brands" class="section">
+        <div class="container">
+            <div class="brands-title">
+                <!-- BMW Models Logo - Replace src with your BMW logo -->
+                <div class="brands-logo" id="brandsLogo">
+                    <img src="images/logo-removebg-preview.png" alt="BMW Models Logo" />
+                </div>
+            </div>
+            <div class="brands-content">
+                <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem;">
+                    Discover our latest lineup of premium vehicles, each designed to deliver the ultimate driving experience.
+                </p>
+                
+                <div class="model-grid">
+                    <div class="model-card">
+                        <h3>BMW 3 Series</h3>
+                        <p>The perfect balance of performance, luxury, and efficiency. Features advanced driver assistance systems and a refined interior with premium materials.</p>
+                    </div>
+                    
+                    <div class="model-card">
+                        <h3>BMW X5</h3>
+                        <p>Commanding SUV with exceptional versatility. Combines robust performance capabilities with sophisticated design and cutting-edge technology.</p>
+                    </div>
+                    
+                    <div class="model-card">
+                        <h3>BMW M4</h3>
+                        <p>High-performance sports coupe engineered for track and street. Features a powerful M TwinPower Turbo engine and race-inspired dynamics.</p>
+                    </div>
+                    
+                    <div class="model-card">
+                        <h3>BMW iX</h3>
+                        <p>Electric luxury SUV representing the future of mobility. Zero-emission driving with BMW's signature performance and innovative design language.</p>
+                    </div>
+                    
+                    <div class="model-card">
+                        <h3>BMW 7 Series</h3>
+                        <p>Flagship luxury sedan with executive-level comfort and technology. Features massage seats, ambient lighting, and autonomous driving capabilities.</p>
+                    </div>
+                    
+                    <div class="model-card">
+                        <h3>BMW Z4</h3>
+                        <p>Pure roadster experience with open-top driving pleasure. Combines athletic handling with premium comfort and distinctive design elements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section id="video" class="section">
+        <div class="container">
+            <h2>Watch Our BMW Experience</h2>
+            
+            <!-- BMW Video Section - Full Width -->
+            <div class="bmw-video-section">
+                <div class="bmw-video-container">
+                    <!-- Replace src with your BMW video URL -->
+                    <video autoplay muted loop controls>
+                        <source src="images/Desain tanpa judul.mp4" type="video/mp4">
+                        <source src="images/Desain tanpa judul.mp4" type="video/webm">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <!-- Replace href with your full video URL/link -->
+                <a href="https://youtu.be/4hsSI4cblek?si=Q2IlqNVJEBcnr106" target="_blank" class="video-link">
+                    Watch Full 
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2>Contact</h2>
+            
+            <div class="contact-grid">
+                <!-- Instagram Contact -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <!-- Replace with your Instagram icon image -->
+                        <img src="images/social_15707749.png" alt="Instagram Logo" />
+                    </div>
+                    <h3>Instagram</h3>
+                    <p>Follow us on Instagram</p>
+                    <a href="https://instagram.com/aliakkbrr" target="_blank" class="contact-link">@aliakkbrr</a>
+                </div>
+
+                <!-- Gmail Contact -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <!-- Replace with your Gmail icon image -->
+                        <img src="images/gmail_5968534.png" alt="Gmail Logo" />
+                    </div>
+                    <h3>Email</h3>
+                    <p>Send us an email</p>
+                    <a href="mailto:iniakun920@gmail.com" class="contact-link">iniakun920@gmail.com</a>
+                </div>
+
+                <!-- Phone Contact -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <!-- Replace with your Phone icon image -->
+                        <img src="images/phone-call_3616215.png" alt="Phone Logo" />
+                    </div>
+                    <h3>Phone</h3>
+                    <p>Call or WhatsApp us</p>
+                    <a href="tel:+6289614633072" class="contact-link">+6289614633072</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // BMW Hero Image Scroll Animation
+        function handleHeroImageScroll() {
+            const heroImage = document.getElementById('heroImage');
+            const brandsLogo = document.getElementById('brandsLogo');
+            const aboutSection = document.getElementById('about');
+            const brandsSection = document.getElementById('brands');
+            const scrollPosition = window.scrollY;
+            const aboutOffsetTop = aboutSection.offsetTop;
+            const brandsOffsetTop = brandsSection.offsetTop;
+            const windowHeight = window.innerHeight;
+            
+            // When scrolling to about section, add exit animation to hero image
+            if (scrollPosition >= aboutOffsetTop - windowHeight * 0.7) {
+                heroImage.classList.add('exit-animation');
+            } else {
+                heroImage.classList.remove('exit-animation');
+            }
+
+            // Brands logo animation
+            if (scrollPosition >= brandsOffsetTop - windowHeight * 0.8 && scrollPosition < brandsOffsetTop + windowHeight) {
+                brandsLogo.style.animation = 'brandsLogoEntrance 2s ease-out forwards';
+            } else if (scrollPosition >= brandsOffsetTop + windowHeight) {
+                brandsLogo.classList.add('exit-animation');
+            } else {
+                brandsLogo.classList.remove('exit-animation');
+                if (scrollPosition < brandsOffsetTop - windowHeight * 0.8) {
+                    brandsLogo.style.opacity = '0';
+                    brandsLogo.style.transform = 'scale(0) rotate(180deg)';
+                }
+            }
+        }
+
+        // Add scroll event listener
+        window.addEventListener('scroll', handleHeroImageScroll);
+
+        // Initial entrance animation on page load
+        window.addEventListener('load', function() {
+            const heroImage = document.querySelector('.bmw-hero-image img');
+            const mainBackgroundImg = document.querySelector('.main-background img');
+            const navLogo = document.querySelector('.logo img');
+            
+            // Main background image fade in
+            if (mainBackgroundImg) {
+                mainBackgroundImg.style.opacity = '0';
+                setTimeout(() => {
+                    mainBackgroundImg.style.transition = 'opacity 2s ease-in-out';
+                    mainBackgroundImg.style.opacity = '1';
+                }, 200);
+            }
+            
+            // Navigation logo - simple fade in (no rotation)
+            if (navLogo) {
+                navLogo.style.opacity = '0';
+                setTimeout(() => {
+                    navLogo.style.transition = 'opacity 1s ease-out';
+                    navLogo.style.opacity = '1';
+                }, 500);
+            }
+            
+            // Hero image entrance animation is handled by CSS
+            if (heroImage) {
+                // Add floating animation after entrance
+                setTimeout(() => {
+                    // Add floating animation keyframes
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes float {
+                            0%, 100% { transform: translateY(0px) scale(1); }
+                            50% { transform: translateY(-20px) scale(1.02); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    heroImage.style.animation += ', float 6s ease-in-out infinite';
+                }, 3000);
+            }
+        });
+
+        // Add hover effects to cards
+        document.querySelectorAll('.about-card, .model-card, .contact-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.classList.add('glow');
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.classList.remove('glow');
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(navLink => {
+                    navLink.style.background = 'transparent';
+                });
+                this.style.background = 'rgba(0, 122, 204, 0.3)';
+            });
+        });
+    </script>
+</body>
+</html>
